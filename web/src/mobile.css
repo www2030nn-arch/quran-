@@ -1,0 +1,57 @@
+:root {
+  --center-channel-bg: #ffffff;
+  --center-channel-color: #16181d;
+  --button-bg: #00987e;
+  --button-color: #ffffff;
+  --link-color: #00987e;
+  --error-text: #d24b4e;
+  --radius-s: 6px;
+  --radius-m: 10px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --center-channel-bg: #292c33;
+    --center-channel-color: #e3e4e8;
+    --button-bg: #00987e;
+    --button-color: #ffffff;
+    --link-color: #36c2a8;
+    --error-text: #ff7b7e;
+  }
+}
+
+@font-face {
+  font-family: WorkspaceQuran;
+  src: url("/assets/AmiriQuran-Regular.ttf") format("truetype");
+  font-display: swap;
+}
+
+html, body, #root {
+  background: var(--center-channel-bg);
+  color: var(--center-channel-color);
+  font-family: system-ui, -apple-system, "Noto Sans Arabic", "Roboto", sans-serif;
+}
+
+.wq {
+  --wq-frame: url("/assets/decorations/mushaf-frame.png");
+  font-family: system-ui, -apple-system, "Noto Sans Arabic", "Roboto", sans-serif;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+}
+
+.wq strong, .wq b {
+  font-family: system-ui, -apple-system, "Noto Sans Arabic", "Roboto", sans-serif;
+  font-weight: 700;
+}
+
+.wq-sidebar {
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.wq .wq-paper-area:fullscreen {
+  padding-top: calc(12px + env(safe-area-inset-top, 0px));
+  padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+}

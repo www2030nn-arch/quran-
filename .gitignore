@@ -1,0 +1,12 @@
+audio-opus/
+audio-opus-10k/
+audio-opus-clean/
+pages-compact/
+keystore/
+dist/
+android/.gradle/
+android/app/build/
+android/app/src/main/assets/
+android/local.properties
+web/node_modules/
+web/dist/

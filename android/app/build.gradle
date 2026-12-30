@@ -1,0 +1,61 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.quran.islamsobhi'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "com.quran.islamsobhi"
+        minSdk 26
+        targetSdk 35
+        versionCode 1
+        versionName "1.0.0"
+    }
+
+    androidResources {
+        // Keep Opus (.ogg), WebP, TTF, and OTF stored uncompressed inside APK so AssetManager.openFd() supports O(1) HTTP Range seeking.
+        // JSON is read via InputStream, so let APK deflate reader.json to save space.
+        noCompress += ["ogg", "webp", "ttf", "otf"]
+    }
+
+    signingConfigs {
+        release {
+            def ksFile = file("${rootDir}/../keystore/quran-release.jks")
+            def ksPropsFile = file("${rootDir}/../keystore/signing.properties")
+            if (ksFile.exists() && ksPropsFile.exists()) {
+                def props = new Properties()
+                ksPropsFile.withInputStream { props.load(it) }
+                storeFile ksFile
+                storePassword props.getProperty("storePassword")
+                keyAlias props.getProperty("keyAlias")
+                keyPassword props.getProperty("keyPassword")
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            shrinkResources false
+            signingConfig signingConfigs.release
+        }
+        debug {
+            minifyEnabled false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    testOptions {
+        unitTests.returnDefaultValues = false
+    }
+}
+
+dependencies {
+    testImplementation 'junit:junit:4.13.2'
+}

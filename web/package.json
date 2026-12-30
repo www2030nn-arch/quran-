@@ -1,0 +1,21 @@
+{
+  "name": "quran-android-web",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "node build.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests/timing.test.mjs tests/authentic-ui.test.mjs tests/swipe-gesture.test.mjs tests/recitation-seek.test.mjs"
+  },
+  "dependencies": {
+    "@tabler/icons-react": "3.46.0",
+    "react": "19.2.8",
+    "react-dom": "19.2.8"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.2",
+    "@types/react-dom": "19.2.2",
+    "esbuild": "0.25.12",
+    "typescript": "5.9.3"
+  }
+}
